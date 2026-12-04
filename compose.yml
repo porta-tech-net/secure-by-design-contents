@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    container_name: secure-by-design-container
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src:/var/www/html
+    working_dir: /var/www/html
