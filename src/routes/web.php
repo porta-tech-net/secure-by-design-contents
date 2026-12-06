@@ -6,6 +6,10 @@ use App\SecureByDesign\Step01\CustomerCentric\OrderController
     as CustomerCentricOrderController;
 use App\SecureByDesign\Step01\RestrictedCustomerCentric\OrderController
     as RestrictedCustomerCentricOrderController;
+use App\SecureByDesign\Step02\SharedCustomerModel\OrderController
+    as SharedCustomerOrderController;
+use App\SecureByDesign\Step02\BoundedContext\Ordering\OrderController
+    as BoundedContextOrderController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -61,4 +65,32 @@ Route::prefix('step01/restricted-customer-centric')
             RestrictedCustomerCentricOrderController::class,
             'cancel',
         ])->whereNumber('orderId');
+    });
+
+Route::prefix('step02/shared-customer-model')
+    ->middleware('auth.basic')
+    ->group(function () {
+        Route::post('/orders/{orderType}', [
+            SharedCustomerOrderController::class,
+            'store',
+        ])->whereIn('orderType', [
+            'normal',
+            'reservation',
+            'subscription',
+            'reorder',
+        ]);
+    });
+
+Route::prefix('step02/bounded-context')
+    ->middleware('auth.basic')
+    ->group(function () {
+        Route::post('/orders/{orderType}', [
+            BoundedContextOrderController::class,
+            'store',
+        ])->whereIn('orderType', [
+            'normal',
+            'reservation',
+            'subscription',
+            'reorder',
+        ]);
     });
