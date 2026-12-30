@@ -94,3 +94,13 @@ Route::prefix('step02/bounded-context')
             'reorder',
         ]);
     });
+
+Route::post(
+    '/step03/validation/controller-only/orders',
+    \App\SecureByDesign\Step03\Validation\ControllerOnly\OrderController::class
+);
+
+Route::post(
+    '/step03/validation/business-validation/orders',
+    \App\SecureByDesign\Step03\Validation\BusinessValidation\OrderController::class
+);
